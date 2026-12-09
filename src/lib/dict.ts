@@ -93,6 +93,7 @@ const fr = {
     description: "Expérience, formation et compétences d'Oumar Bamory Bengaly, administrateur systèmes et réseaux à Bamako.",
     facts: { location: "Localisation", languages: "Langues", languagesValue: "Français, anglais", work: "Mode de travail", workValue: "Remote-ready · disponible en télétravail" },
     sections: { intro: "Présentation", experience: "Expérience", education: "Formation & certifications", skills: "Compétences" },
+    badges: { title: "Badges Cisco Networking Academy", verify: "Vérifier sur Credly", profile: "Voir le profil Credly" },
     intro: [
       "Basé à Bamako (GMT+0), j'administre les systèmes, les réseaux et la sécurité de Sini-Tech et de ses clients.",
       "Titulaire d'un Master en ingénierie réseaux, systèmes et télécommunications et certifié Cisco CCNA, je travaille sur la cybersécurité, l'administration réseau et l'infrastructure.",
@@ -143,8 +144,6 @@ const fr = {
     education: [
       { name: "SupManagement Mali", text: "Master en ingénierie réseaux, systèmes et télécommunications" },
       { name: "SupManagement Maroc", text: "Licence en ingénierie réseaux, systèmes et télécommunications" },
-      { name: "Cisco Networking Academy · 2024", text: "CCNA : Enterprise Networking, Security, and Automation" },
-      { name: "Cisco Networking Academy · 2024", text: "Network Security" },
     ],
   },
   work: {
@@ -273,6 +272,7 @@ const en: Dict = {
     description: "Experience, education and skills of Oumar Bamory Bengaly, systems and network administrator in Bamako.",
     facts: { location: "Location", languages: "Languages", languagesValue: "French, English", work: "Work mode", workValue: "Remote-ready · open to remote work" },
     sections: { intro: "About", experience: "Experience", education: "Education & certifications", skills: "Skills" },
+    badges: { title: "Cisco Networking Academy badges", verify: "Verify on Credly", profile: "View Credly profile" },
     intro: [
       "Based in Bamako (GMT+0), I run the systems, networks and security of Sini-Tech and its clients.",
       "I hold a Master's degree in network, systems and telecommunications engineering and the Cisco CCNA, and I work on cybersecurity, network administration and infrastructure.",
@@ -323,8 +323,6 @@ const en: Dict = {
     education: [
       { name: "SupManagement Mali", text: "Master's in network, systems and telecommunications engineering" },
       { name: "SupManagement Morocco", text: "Bachelor's in network, systems and telecommunications engineering" },
-      { name: "Cisco Networking Academy · 2024", text: "CCNA: Enterprise Networking, Security, and Automation" },
-      { name: "Cisco Networking Academy · 2024", text: "Network Security" },
     ],
   },
   work: {

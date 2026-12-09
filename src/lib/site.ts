@@ -13,6 +13,17 @@ export const site = {
   baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "https://www.bengaly.dev",
 };
 
+// Badges Cisco Networking Academy, vérifiables sur Credly.
+export const credly = {
+  profile: "https://www.credly.com/users/oumar-b-bengaly",
+  badges: [
+    { name: "CCNA: Enterprise Networking, Security, and Automation", date: "2024-03-21", image: "/images/badges/ccna-ensa.png", url: "https://www.credly.com/badges/e5d5c3c2-b99d-45b6-81a7-691a899269bf" },
+    { name: "Network Security", date: "2024-08-19", image: "/images/badges/network-security.png", url: "https://www.credly.com/badges/7cefcad5-f021-4fc5-b787-9fb3d89f2d76" },
+    { name: "Introduction to Cybersecurity", date: "2024-12-10", image: "/images/badges/intro-cybersecurity.png", url: "https://www.credly.com/badges/f5925ebb-cf11-4678-ab26-f562f40e21af" },
+    { name: "Networking Basics", date: "2025-01-23", image: "/images/badges/networking-basics.png", url: "https://www.credly.com/badges/4ca3924f-b6d9-4717-9fb1-a9256300e030" },
+  ],
+};
+
 export const shop = {
   url: "https://experit-mali.mychariow.shop",
   products: {
