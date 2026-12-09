@@ -1,0 +1,20 @@
+---
+title: "Multi-Tenant SOC: Intrusion Detection with Wazuh"
+summary: "A shared Wazuh SOC for Sini-Tech and 4 client infrastructures: data isolated per client, custom detection rules and active response at the firewall."
+---
+
+## The Challenge
+Monitor the security of Sini-Tech and 4 independent client infrastructures without mixing their data, and be alerted quickly when something suspicious happens.
+
+## Technical Choices
+- **Multi-tenant isolation:** one agent group per client. Each log stream is tagged and isolated to keep the infrastructures' data confidential from one another.
+- **Log correlation:** custom rules to detect brute-force attacks on SSH and RDP, and changes to critical files (FIM).
+- **Qualified firewall logs:** MikroTik router logs are filtered and prefixed by category before reaching Wazuh, to cut the noise.
+- **Active response:** automatic response scripts block, at the firewall, the IP addresses behind a confirmed threat.
+
+## Alert Triage with a Local AI Model
+With 5 infrastructures, the SOC raises 1,400 to 4,300 high-severity alerts a day. Since November 2026, a locally run AI model groups them and writes 11 to 27 case files a day for human review. Details in the case study [Wazuh Alert Triage with a Local AI Model](/en/work/triage_ia_wazuh).
+
+## Outcome
+- **Single view:** one dashboard showing the security status of all 5 infrastructures.
+- **Data sovereignty:** data stored locally on Proxmox, without the cost or the risk of a proprietary cloud SIEM.

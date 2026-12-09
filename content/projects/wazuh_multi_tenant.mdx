@@ -1,0 +1,27 @@
+---
+title: "SOC multi-tenant : détection d'intrusions avec Wazuh"
+titleEn: "Multi-Tenant SOC: Intrusion Detection with Wazuh"
+publishedAt: "2025-05-10"
+summary: "Un SOC Wazuh mutualisé pour Sini-Tech et 4 infrastructures clientes : données isolées par client, règles de détection sur mesure et réponse active au pare-feu."
+summaryEn: "A shared Wazuh SOC for Sini-Tech and 4 client infrastructures: data isolated per client, custom detection rules and active response at the firewall."
+image: "/images/projects/soc-wazuh.jpg"
+tech: ["Wazuh", "SIEM", "Suricata", "FIM", "Proxmox", "Linux"]
+category: "secops"
+order: 2
+---
+
+## 🎯 Le Défi
+Surveiller la sécurité de Sini-Tech et de 4 infrastructures clientes indépendantes, sans mélanger leurs données, et être alerté rapidement en cas d'activité suspecte.
+
+## 🛠️ Choix Techniques
+- **Isolation multi-tenant :** un groupe d'agents par client. Chaque flux de journaux est étiqueté et isolé pour garantir la confidentialité entre les infrastructures.
+- **Corrélation des journaux :** règles personnalisées pour détecter les attaques par force brute sur SSH et RDP, et les modifications de fichiers critiques (FIM).
+- **Journaux pare-feu qualifiés :** les journaux des routeurs MikroTik sont filtrés et préfixés par catégorie avant d'arriver dans Wazuh, pour réduire le bruit.
+- **Réponse active :** scripts de réponse automatique qui bloquent au pare-feu les adresses IP à l'origine d'une menace avérée.
+
+## 🤖 Triage des Alertes par IA Locale
+Avec 5 infrastructures, le SOC remonte 1 400 à 4 300 alertes graves par jour. Depuis novembre 2026, un modèle d'IA exécuté en local les regroupe et rédige 11 à 27 fiches par jour pour la revue humaine. Détails dans l'étude de cas [Triage des alertes Wazuh par une IA locale](/work/triage_ia_wazuh).
+
+## 📈 Valeur Ajoutée
+- **Vue d'ensemble :** un tableau de bord unique pour l'état de sécurité des 5 infrastructures.
+- **Souveraineté :** données stockées localement sur Proxmox, sans les coûts ni les risques d'un SIEM cloud propriétaire.

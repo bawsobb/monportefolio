@@ -1,0 +1,30 @@
+---
+title: "Audit offensif et défensif en environnement virtualisé"
+titleEn: "Offensive and Defensive Audit in a Virtualized Lab"
+publishedAt: "2025-04-08"
+summary: "Projet de mémoire : simulation d'attaques et mise en place de contre-mesures avec pfSense et Kali Linux, analyse de vulnérabilités avec Nessus."
+summaryEn: "Master's thesis project: simulated attacks and countermeasures with pfSense and Kali Linux, vulnerability scanning with Nessus."
+image: "/images/projects/audit-lab.jpg"
+tech: ["pfSense", "Kali Linux", "Nessus", "Metasploit", "Nmap", "VMware"]
+category: "secops"
+---
+
+## Contexte
+Ce projet de mémoire réalise un audit de sécurité complet d'un réseau d'entreprise simulé, dans un environnement virtualisé sous **VMware Workstation**.
+
+## Architecture
+- Un **pare-feu pfSense** pour la segmentation du réseau et la détection d'intrusions.
+- Une **machine attaquante Kali Linux**.
+- Des machines cibles : **Windows Server** et **Ubuntu**.
+- **VMware Workstation Pro** comme couche de virtualisation, pour tester en environnement isolé.
+
+## Outils
+- **pfSense :** pare-feu et routage.
+- **Kali Linux :** tests d'intrusion (Nmap, Wireshark, Hydra, Metasploit).
+- **Nessus :** analyse de vulnérabilités.
+
+## Ce que j'ai appris
+- Structurer une démarche de test d'intrusion de bout en bout.
+- Tirer parti de la virtualisation pour tester sans risque.
+- Combiner outils offensifs et défensifs.
+- Mettre en place des mesures de remédiation et vérifier qu'elles fonctionnent.

@@ -1,0 +1,45 @@
+---
+title: "Wazuh Alert Triage with a Local AI Model"
+summary: "From 1,400–4,300 high-severity alerts a day to 11–27 readable case files: a locally run model groups the alerts, writes a case file and prepares human review, with no client data leaving the network."
+tech: ["Wazuh", "Ollama", "Local LLM", "Proxmox", "SOC"]
+---
+
+## The problem
+The Wazuh SOC covers Sini-Tech and 4 client infrastructures. Every day it raises **between 1,400 and 4,300 high-severity alerts**. At that volume nobody can read them one by one: the alerts that matter get lost in the noise.
+
+## The solution
+Every 10 minutes, a script:
+
+1. fetches the new high-severity alerts;
+2. groups them into one **case** per rule, per source and per day;
+3. hands each case to a language model running locally, in a Proxmox container;
+4. publishes the resulting case file to a dashboard and sends it by email.
+
+Each case file is written in French and always follows the same structure:
+
+- a **summary** of what happened;
+- a **malicious reading**: what it means if this is an attack;
+- a **benign reading**: the most plausible harmless explanation;
+- **points to check** to decide between the two.
+
+## Guardrails
+The model helps read the alerts; it decides nothing. The whole setup is built around that rule:
+
+- **The script sets the priority, not the AI.** The model can neither lower nor raise it.
+- **Never a “false positive” verdict.** The model presents two readings; the analyst concludes.
+- **Hidden instructions.** An alert contains text an attacker can control: file names, command lines, URLs. If an instruction aimed at the model is detected there, the case file goes straight to human review.
+- **AI failure.** If the model does not answer, the case file still goes to review, without analysis. No alert is lost.
+- **Least privilege.** The account used has only the access it needs, and the container runs on a closed network.
+- **Confidentiality.** The model runs locally: no client data leaves the infrastructure.
+
+## The result
+- **11 to 27 case files a day** instead of 1,400 to 4,300 high-severity alerts.
+- In production since **November 2026**.
+- Each case file comes with what is needed to decide, instead of a raw list of events.
+
+## Why a local model
+Sending clients' security logs to a public API was not acceptable. A model running on our own infrastructure keeps that data in-house, with a few accepted limits:
+
+- **Speed:** a local model in a container is slower than an online service. Grouping alerts into cases cuts the number of calls and keeps the volume manageable.
+- **Delay:** alerts are processed in 10-minute cycles. The setup supports alert review; it does not replace real-time alerting.
+- **Benign readings:** they are sometimes weaker than the malicious ones. That is one reason every case file ends with points to check.

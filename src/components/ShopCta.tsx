@@ -1,59 +1,40 @@
-"use client";
+import type { Lang } from "@/lib/i18n";
+import type { Dict } from "@/lib/dict";
+import { shop, site, type ShopProduct } from "@/lib/site";
+import { Icon } from "./Icon";
 
-import { Button } from "@/once-ui/components";
-import { shop } from "@/app/resources";
-import { useTranslation } from "@/context/LanguageContext";
-import styles from "./ShopCta.module.scss";
-
-interface ShopCtaProps {
-  /** Clé d'un produit de `shop.products` ; sans produit, l'encart propose un contact. */
-  product?: string;
-}
-
-/**
- * Encart affiché en fin d'article ou d'étude de cas.
- * Le titre n'est pas un <h2> pour ne pas apparaître dans le sommaire « On this page ».
- */
-export function ShopCta({ product }: ShopCtaProps) {
-  const { locale, t } = useTranslation();
-  const fr = locale === "fr";
-  const item = product ? shop.products[product as keyof typeof shop.products] : undefined;
-
-  if (item) {
-    const copy = item[locale];
-    return (
-      <aside className={styles.cta}>
-        <span className={styles.eyebrow}>{fr ? "Pour aller plus loin" : "Go further"}</span>
-        <p className={styles.title}>{copy.title}</p>
-        <p>{copy.text}</p>
-        <div className={styles.actions}>
-          <Button href={item.url} variant="primary" size="m" suffixIcon="arrowUpRight" data-border="rounded">
-            {copy.cta}
-          </Button>
-          <Button href={`mailto:${t.person.email}`} variant="secondary" size="m" prefixIcon="email" data-border="rounded">
-            {fr ? "Une question ?" : "A question?"}
-          </Button>
-        </div>
-      </aside>
-    );
-  }
+/** Encart de fin d'article : produit de la boutique s'il y en a un, sinon contact. */
+export function ShopCta({ product, lang, t }: { product?: string; lang: Lang; t: Dict["cta"] }) {
+  const item = product && product in shop.products ? shop.products[product as ShopProduct] : undefined;
+  const copy = item?.[lang];
+  const primary = item
+    ? { href: item.url, label: copy!.cta, icon: "arrowUpRight", external: true }
+    : { href: `mailto:${site.email}`, label: t.contact, icon: "mail", external: false };
+  const secondary = item
+    ? { href: `mailto:${site.email}`, label: t.question, icon: "mail", external: false }
+    : { href: shop.url, label: t.shop, icon: "shop", external: true };
 
   return (
-    <aside className={styles.cta}>
-      <span className={styles.eyebrow}>{fr ? "Besoin similaire ?" : "Similar need?"}</span>
-      <p className={styles.title}>{fr ? "Mettons cela en place chez vous" : "Let's set this up for you"}</p>
-      <p>
-        {fr
-          ? "Audit, déploiement ou accompagnement : décrivez votre contexte et je reviens vers vous."
-          : "Audit, deployment or support: describe your context and I'll get back to you."}
-      </p>
-      <div className={styles.actions}>
-        <Button href={`mailto:${t.person.email}`} variant="primary" size="m" prefixIcon="email" data-border="rounded">
-          {fr ? "Me contacter" : "Contact me"}
-        </Button>
-        <Button href={shop.url} variant="secondary" size="m" prefixIcon="shop" data-border="rounded">
-          {fr ? "Voir la boutique" : "Visit the shop"}
-        </Button>
+    <aside className="relative mt-14 overflow-hidden rounded-2xl border border-cyan/25 bg-gradient-to-br from-cyan/10 via-surface to-emerald/5 p-6 sm:p-8">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald">{item ? t.product : t.eyebrow}</p>
+      <p className="mt-2 text-xl font-bold tracking-tight">{copy ? copy.title : t.title}</p>
+      <p className="mt-2 max-w-2xl text-muted">{copy ? copy.text : t.text}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        {[primary, secondary].map((b, i) => (
+          <a
+            key={b.href}
+            href={b.href}
+            {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className={
+              i === 0
+                ? "inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2.5 text-sm font-semibold text-bg hover:bg-cyan/90"
+                : "inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-sm text-fg hover:border-cyan/50"
+            }
+          >
+            <Icon name={b.icon} className="size-4" />
+            {b.label}
+          </a>
+        ))}
       </div>
     </aside>
   );

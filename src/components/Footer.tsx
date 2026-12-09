@@ -1,67 +1,50 @@
-"use client";
+import Link from "next/link";
+import { href, type Lang } from "@/lib/i18n";
+import type { Dict } from "@/lib/dict";
+import { shop, site } from "@/lib/site";
+import { Icon } from "./Icon";
 
-import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components";
-import styles from "./Footer.module.scss";
-import { useTranslation } from "@/context/LanguageContext";
-import { shop } from "@/app/resources";
-
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  const { t } = useTranslation();
-
+export function Footer({ lang, t }: { lang: Lang; t: Dict }) {
+  const socials = [
+    { name: "Email", icon: "mail", url: `mailto:${site.email}` },
+    { name: "LinkedIn", icon: "linkedin", url: site.linkedin },
+    { name: "GitHub", icon: "github", url: site.github },
+    { name: t.footer.shop, icon: "shop", url: shop.url },
+  ];
   return (
-    <Flex
-      as="footer"
-      fillWidth
-      padding="8"
-      horizontal="center"
-      mobileDirection="column"
-    >
-      <Flex
-        className={styles.mobile}
-        maxWidth="m"
-        paddingY="8"
-        paddingX="16"
-        gap="16"
-        horizontal="space-between"
-        vertical="center"
-      >
-        <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} /</Text>
-          <Text paddingX="4">{t.person.name}</Text>
-          <Text onBackground="neutral-weak">
-            {/* Crédit exigé par la licence CC BY-NC 4.0 du modèle d'origine (voir LICENSE) : ne pas supprimer. */}
-            / {t.locale === "fr" ? "Adapté de" : "Adapted from"}{" "}
-            <SmartLink href="https://once-ui.com/templates/magic-portfolio">Magic Portfolio</SmartLink>{" "}
-            (
-            <SmartLink href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</SmartLink>
-            )
-          </Text>
-        </Text>
-        <Flex gap="16">
-          <IconButton
-            href={shop.url}
-            icon="shop"
-            tooltip={t.locale === "fr" ? "Boutique" : "Shop"}
-            size="s"
-            variant="ghost"
-          />
-          {t.social.map(
-            (item: any) =>
-              item.link && (
-                <IconButton
-                  key={item.name}
-                  href={item.link}
-                  icon={item.icon}
-                  tooltip={item.name}
-                  size="s"
-                  variant="ghost"
-                />
-              ),
-          )}
-        </Flex>
-      </Flex>
-      <Flex height="80" show="s"></Flex>
-    </Flex>
+    <footer className="border-t border-line/70">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-semibold">{site.name}</p>
+          <p className="mt-1 text-sm text-muted">
+            {t.role} · {t.location}
+          </p>
+          <p className="mt-3 text-xs text-faint">
+            © {new Date().getFullYear()} {site.name}. {t.footer.rights}
+          </p>
+        </div>
+        <div className="flex flex-col gap-4 md:items-end">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Pied de page">
+            <Link href={href(lang, "/work")} className="hover:text-fg">{t.nav.work}</Link>
+            <Link href={href(lang, "/about")} className="hover:text-fg">{t.nav.about}</Link>
+            <Link href={href(lang, "/blog")} className="hover:text-fg">{t.nav.blog}</Link>
+          </nav>
+          <div className="flex gap-2">
+            {socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.url}
+                aria-label={s.name}
+                title={s.name}
+                {...(s.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-flex size-10 items-center justify-center rounded-lg border border-line text-muted transition hover:border-cyan/50 hover:text-cyan"
+              >
+                <Icon name={s.icon} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
   );
-};
+}

@@ -1,23 +1,17 @@
-import { getPosts } from "@/app/utils/utils";
-import { baseURL, routes as routesConfig } from "@/app/resources";
+import type { MetadataRoute } from "next";
+import { getEntries } from "@/lib/content";
+import { href, locales } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
-export default async function sitemap() {
-  const blogs = getPosts(["src", "app", "blog", "posts"]).map((post) => ({
-    url: `https://${baseURL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const works = getPosts(["src", "app", "work", "projects"]).map((post) => ({
-    url: `https://${baseURL}/work/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const activeRoutes = Object.keys(routesConfig).filter((route) => routesConfig[route as keyof typeof routesConfig]);
-
-  const routes = activeRoutes.map((route) => ({
-    url: `https://${baseURL}${route !== "/" ? route : ""}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogs, ...works];
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = ["/", "/about", "/work", "/blog"].map((path) => ({ path, date: undefined as string | undefined }));
+  const projects = getEntries("projects", "fr").map((e) => ({ path: `/work/${e.slug}`, date: e.date }));
+  const posts = getEntries("blog", "fr").map((e) => ({ path: `/blog/${e.slug}`, date: e.date }));
+  return [...pages, ...projects, ...posts].flatMap(({ path, date }) =>
+    locales.map((lang) => ({
+      url: `${site.baseUrl}${href(lang, path)}`,
+      lastModified: date,
+      alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${site.baseUrl}${href(l, path)}`])) },
+    })),
+  );
 }
