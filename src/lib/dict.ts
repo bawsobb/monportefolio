@@ -67,7 +67,7 @@ const fr = {
       icon: "network",
       title: "Réseaux",
       text: "SD-WAN fibre + Starlink avec basculement automatique, accès distant WireGuard et segmentation par VLAN sur MikroTik.",
-      badges: ["MikroTik", "RouterOS v7", "WireGuard", "Cisco CCNA"],
+      badges: ["MikroTik", "RouterOS v7", "WireGuard", "CCNA (Networking Academy)"],
     },
     {
       icon: "server",
@@ -96,7 +96,7 @@ const fr = {
     badges: { title: "Badges Cisco Networking Academy", verify: "Vérifier sur Credly", profile: "Voir le profil Credly" },
     intro: [
       "Basé à Bamako (GMT+0), j'administre les systèmes, les réseaux et la sécurité de Sini-Tech et de ses clients.",
-      "Titulaire d'un Master en ingénierie réseaux, systèmes et télécommunications et certifié Cisco CCNA, je travaille sur la cybersécurité, l'administration réseau et l'infrastructure.",
+      "Titulaire d'un Master en ingénierie réseaux, systèmes et télécommunications et formé au CCNA à la Cisco Networking Academy, je travaille sur la cybersécurité, l'administration réseau et l'infrastructure.",
       "J'exploite un SOC Wazuh mutualisé qui couvre Sini-Tech et 4 infrastructures clientes. Depuis novembre 2026, un modèle d'IA local trie ses alertes et rédige des fiches en français pour la revue humaine.",
       "Je travaille sur Windows et Linux, Proxmox et VMware, Microsoft 365, et je documente ce que je déploie (Markdown, wiki, base de connaissances GLPI).",
       "Mon laboratoire est alimenté à l'énergie solaire, avec connexion Starlink.",
@@ -246,7 +246,7 @@ const en: Dict = {
       icon: "network",
       title: "Networking",
       text: "Fiber + Starlink SD-WAN with automatic failover, WireGuard remote access and VLAN segmentation on MikroTik.",
-      badges: ["MikroTik", "RouterOS v7", "WireGuard", "Cisco CCNA"],
+      badges: ["MikroTik", "RouterOS v7", "WireGuard", "CCNA (Networking Academy)"],
     },
     {
       icon: "server",
@@ -275,7 +275,7 @@ const en: Dict = {
     badges: { title: "Cisco Networking Academy badges", verify: "Verify on Credly", profile: "View Credly profile" },
     intro: [
       "Based in Bamako (GMT+0), I run the systems, networks and security of Sini-Tech and its clients.",
-      "I hold a Master's degree in network, systems and telecommunications engineering and the Cisco CCNA, and I work on cybersecurity, network administration and infrastructure.",
+      "I hold a Master's degree in network, systems and telecommunications engineering and completed the CCNA courses at the Cisco Networking Academy. I work on cybersecurity, network administration and infrastructure.",
       "I operate a shared Wazuh SOC covering Sini-Tech and 4 client infrastructures. Since November 2026, a local AI model triages its alerts and writes case files in French for human review.",
       "I work with Windows and Linux, Proxmox and VMware, Microsoft 365, and I document what I deploy (Markdown, wiki, GLPI knowledge base).",
       "My lab runs on solar power, with a Starlink connection.",
