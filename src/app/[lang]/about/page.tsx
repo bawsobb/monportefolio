@@ -103,6 +103,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
                 <p className="font-mono text-xs text-cyan">{e.period}</p>
                 <h3 className="mt-1.5 text-xl font-semibold leading-snug">{e.company}</h3>
                 <p className="mt-1 text-muted">{e.role}</p>
+                {"lead" in e && e.lead && <p className="mt-3 leading-relaxed text-fg/90">{e.lead}</p>}
                 {e.items.length > 0 && (
                   <ul className="mt-4 space-y-2.5">
                     {e.items.map((item) => (
