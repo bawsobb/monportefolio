@@ -10,7 +10,7 @@ export const site = {
   avatar: "/images/avatar.jpg",
   // Pour changer de domaine sans toucher au code : définir NEXT_PUBLIC_BASE_URL
   // dans les variables d'environnement Vercel, puis redéployer.
-  baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "https://bengaly-secops.vercel.app",
+  baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "https://www.bengaly.dev",
 };
 
 export const shop = {
