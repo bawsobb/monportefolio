@@ -1,0 +1,41 @@
+---
+title: "Self-Hosted Collaboration Suite: Nextcloud & OnlyOffice in Production"
+summary: "A self-hosted alternative to Microsoft 365, in production for the 10 employees: files, online office editing, Talk, Mail and Calendar, mandatory two-factor authentication and tested backups."
+---
+
+## The Challenge
+Give a 10-person team a self-hosted collaboration suite covering its daily work (file sharing, per-department libraries, Office document editing, instant messaging, email, calendar) while keeping control of the data. Hard constraint: the available server already hosted the SOC, so every component had to be sized so as not to degrade monitoring.
+
+## Architecture
+- **Nextcloud** behind an **Nginx** reverse proxy, with **Let's Encrypt** certificates and one subdomain per service.
+- **OnlyOffice Document Server** in a Docker container with capped memory, linked to Nextcloud through a JWT secret. Chosen for its fidelity to the Word, Excel and PowerPoint files exchanged with clients.
+- **External WebDAV storage** for team libraries, so as not to fill the server's disk, with a small local quota per account.
+- **Group folders** (management, technical, accounting) with permissions aligned on user groups.
+
+## Security
+- **Mandatory two-factor authentication** for every account, not only administrators.
+- **Brute-force protection** enabled on authentication.
+- **Secrets kept out of scripts:** external storage credentials are entered once in the admin interface and referenced by name.
+
+## Backup & Restore
+- **Daily backup** of the database, files and configuration.
+- **Restore test:** a script loads the SQL dump into a temporary database and checks archive integrity, without touching the live instance. A backup that has never been restored is no guarantee.
+
+## A Defect Found Before It Broke
+A renewal dry run (`certbot --dry-run`) revealed two silent defects:
+- **ACME challenge intercepted:** the HTTP-to-HTTPS redirect also captured the Let's Encrypt validation path, which would have made renewal fail. That path is now excluded from the redirect.
+- **No reload after renewal:** without a deploy hook, Nginx would have kept serving the old certificate until it expired. A global hook now reloads the server, including for the SOC dashboard hosted on the same machine.
+
+## Beyond Files
+- **Talk** for the team's instant messaging.
+- **Mail** and **Calendar** built in, to work from a single interface.
+- Weekly objectives and meeting minutes are posted there by a [tracking application](/en/work/suivi_reunions).
+
+## Points to Watch
+- **Collaborative editor and WebDAV:** creating documents online directly in external storage is not reliable; uploading and viewing work normally.
+- **No redundancy:** a single server runs both the collaboration suite and the SOC. That is the architecture point to address before adding load.
+
+## Outcome
+- **In production for the 10 employees:** files, online office suite, Talk, Mail and Calendar.
+- **Data under control:** files and documents hosted on a controlled infrastructure.
+- **Reliable operations:** certificate renewal and restore verified by tests, not assumed.

@@ -1,0 +1,51 @@
+---
+title: "Triage des alertes Wazuh par une IA locale"
+titleEn: "Wazuh Alert Triage with a Local AI Model"
+publishedAt: "2026-11-01"
+summary: "De 1 400 à 4 300 alertes graves par jour à 11 à 27 fiches lisibles : un modèle exécuté en local regroupe les alertes, rédige une fiche en français et prépare la revue humaine, sans qu'aucune donnée client ne sorte du réseau."
+summaryEn: "From 1,400–4,300 high-severity alerts a day to 11–27 readable case files: a locally run model groups the alerts, writes a case file and prepares human review, with no client data leaving the network."
+image: "/images/projects/triage-ia.jpg"
+tech: ["Wazuh", "Ollama", "LLM local", "Proxmox", "SOC"]
+category: "secops"
+order: 1
+---
+
+## Le problème
+Le SOC Wazuh couvre Sini-Tech et 4 infrastructures clientes. Il remonte chaque jour **entre 1 400 et 4 300 alertes de niveau grave**. À ce volume, personne ne peut les lire une par une : les alertes qui comptent se perdent dans la masse.
+
+## La solution
+Toutes les 10 minutes, un script :
+
+1. récupère les nouvelles alertes graves ;
+2. les regroupe en un **cas** par règle, par source et par jour ;
+3. confie chaque cas à un modèle de langage exécuté en local, dans un conteneur Proxmox ;
+4. publie la fiche obtenue dans un tableau de bord et l'envoie par e-mail.
+
+Chaque fiche est rédigée en français et suit toujours la même structure :
+
+- un **résumé** de ce qui s'est passé ;
+- une **lecture malveillante** : ce que cela signifie si c'est une attaque ;
+- une **lecture bénigne** : l'explication sans gravité la plus plausible ;
+- des **points à vérifier** pour trancher entre les deux.
+
+## Les garde-fous
+Le modèle aide à lire les alertes, il ne décide rien. Le dispositif est construit autour de cette règle :
+
+- **La priorité vient du script, pas de l'IA.** Le modèle ne peut ni la baisser ni la relever.
+- **Jamais de verdict « faux positif ».** Le modèle présente deux lectures ; c'est l'analyste qui conclut.
+- **Consignes cachées.** Une alerte contient du texte qu'un attaquant peut contrôler : nom de fichier, ligne de commande, URL. Si une consigne adressée au modèle y est détectée, la fiche part d'office en revue humaine.
+- **Panne de l'IA.** Si le modèle ne répond pas, la fiche part quand même en revue, sans analyse. Aucune alerte n'est perdue.
+- **Moindre privilège.** Le compte utilisé n'a que les accès nécessaires et le conteneur tourne sur un réseau fermé.
+- **Confidentialité.** Le modèle tourne en local : aucune donnée client ne quitte l'infrastructure.
+
+## Le résultat
+- **11 à 27 fiches par jour** au lieu de 1 400 à 4 300 alertes graves.
+- En exploitation depuis **novembre 2026**.
+- Chaque fiche arrive avec les éléments pour décider, au lieu d'une liste brute d'événements.
+
+## Pourquoi un modèle local
+Envoyer les journaux de sécurité des clients vers une API publique n'était pas acceptable. Un modèle exécuté sur l'infrastructure garde ces données chez nous, au prix de quelques limites assumées :
+
+- **Vitesse :** un modèle local, sur un conteneur, est plus lent qu'un service en ligne. Le regroupement en cas réduit le nombre d'appels et garde le volume traitable.
+- **Délai :** les alertes sont traitées par cycles de 10 minutes. Le dispositif sert la revue des alertes, il ne remplace pas les alertes en temps réel.
+- **Lectures bénignes :** elles sont parfois moins solides que les lectures malveillantes. C'est l'une des raisons pour lesquelles chaque fiche se termine par des points à vérifier.

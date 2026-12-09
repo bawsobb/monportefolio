@@ -1,0 +1,23 @@
+---
+title: "NOC Centralisé : Observabilité & Haute Disponibilité"
+publishedAt: "2025-06-01"
+summary: "Supervision proactive de la performance réseau et serveur avec Zabbix : SNMP v3, alertes sur tendances et tableaux de bord par client."
+image: "/images/projects/zabbix-noc.jpg"
+tech: ["Zabbix", "SNMP v3", "Grafana", "ICMP/Agent Monitoring", "Proxmox"]
+titleEn: "Centralized NOC: Monitoring and High Availability"
+summaryEn: "Proactive network and server performance monitoring with Zabbix: SNMP v3, trend-based alerting and per-client dashboards."
+category: "systems"
+order: 7
+---
+
+## 🎯 Le Défi
+Anticiper les pannes avant que les utilisateurs ne s'en rendent compte. Assurer que les routeurs MikroTik, les serveurs Proxmox et les services VoIP fonctionnent à leur plein potentiel.
+
+## 🛠️ Choix Stratégiques & Argumentation
+- **Standard SNMP v3 :** Utilisation systématique du protocole SNMP v3 pour le monitoring réseau afin de garantir que les données de performance sont chiffrées et authentifiées.
+- **Seuils d'Alerte sur Tendances :** Configuration de triggers basés sur les tendances (ex: saturation disque prévue sous 48h) plutôt que de simples alertes de seuil fixe.
+- **Tableaux de Bord Métiers :** Création de vues spécifiques pour chaque client, isolant leurs équipements respectifs pour un suivi clair de la disponibilité de leurs services.
+
+## 📈 Valeur Ajoutée
+- **Maintenance Proactive :** Réduction des interruptions de service imprévues de 50%.
+- **Optimisation des Coûts :** Identification précise des ressources sous-utilisées ou saturées, permettant un redimensionnement efficace de l'infrastructure virtuelle.

@@ -1,0 +1,36 @@
+---
+title: "Téléphonie IP sécurisée avec Asterisk"
+titleEn: "Secure IP Telephony with Asterisk"
+publishedAt: "2025-04-01"
+summary: "Serveur VoIP Asterisk et FreePBX pour les communications internes : plus de 20 extensions, VLAN dédié, durcissement avec Fail2Ban, iptables et SIP TLS."
+summaryEn: "Asterisk and FreePBX VoIP server for internal communications: 20+ extensions, dedicated VLAN, hardening with Fail2Ban, iptables and SIP TLS."
+image: "/images/projects/voip-asterisk.jpg"
+tech: ["Asterisk", "FreePBX", "SIP TLS", "Debian", "Fail2Ban"]
+category: "network"
+---
+
+## Contexte
+Pour moderniser les communications internes, j'ai conçu et déployé un serveur VoIP basé sur **Asterisk** : appels IP entre collaborateurs, messagerie vocale et supervision des appels.
+
+## Architecture
+- Un serveur **Debian** hébergeant **Asterisk** et **FreePBX**.
+- Des softphones (Zoiper, Linphone) connectés en **SIP**.
+- Un **VLAN dédié** à la voix.
+- Une sécurisation par **Fail2Ban**, **iptables** et **SIP TLS**.
+
+## Fonctionnalités
+- Appels internes et externes via des lignes SIP.
+- Boîte vocale et transfert d'appel.
+- File d'attente et musique d'attente personnalisée.
+- Journalisation et supervision des appels.
+- Authentification et filtrage IP des extensions.
+
+## Difficultés rencontrées
+- Configuration fine d'Asterisk (`sip.conf`, `extensions.conf`).
+- Sécurisation d'un service critique exposé sur le réseau interne.
+- Dépannage des problèmes audio (NAT, codecs).
+
+## Résultat
+- Plus de **20 extensions** configurées et testées.
+- Communications internes plus fluides et coûts de téléphonie externe réduits.
+- Administration simplifiée grâce à FreePBX.

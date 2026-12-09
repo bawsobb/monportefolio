@@ -1,74 +1,61 @@
-🛡️ Portfolio Professionnel - Ingénierie Systèmes & SecOps
+# Portfolio · Oumar Bamory Bengaly
 
-Ce dépôt contient le code source de mon portfolio personnel, conçu pour mettre en valeur mon expertise en tant qu'ingénieur systèmes, réseaux et sécurité. Il ne s'agit pas seulement d'une vitrine visuelle, mais d'une démonstration de ma capacité à structurer des projets complexes et à documenter des solutions d'infrastructure critiques.
+Portfolio d'ingénieur réseaux, systèmes et sécurité, en ligne sur https://bengaly-secops.vercel.app.
 
-🚀 Technologies utilisées
+## Stack
 
--Le portfolio est bâti sur une stack moderne privilégiant la performance et la modularité :
+- **Next.js 15** (App Router), pages générées en statique
+- **Tailwind CSS 4** et la typographie `@tailwindcss/typography`
+- **MDX** (`next-mdx-remote`) pour les études de cas et les articles
+- Bilingue : français à la racine (`/work`), anglais sous `/en` (`/en/work`)
 
--Framework : Next.js (React)
+## Structure
 
--Design System : Once UI — Pour une interface épurée et professionnelle.
+```
+content/
+  projects/   études de cas (un fichier .mdx par projet)
+  blog/       articles
+src/
+  app/[lang]/ pages (accueil, parcours, projets, blog)
+  components/ composants d'interface
+  lib/
+    dict.ts     tous les textes de l'interface, FR et EN
+    site.ts     e-mail, liens, boutique
+    content.ts  lecture des fichiers MDX
+public/images/  avatar, couvertures, schémas
+```
 
--Styling : Tailwind CSS
+## Ajouter une étude de cas
 
--Contenu : MDX (Markdown avec composants React) pour les études de cas.
+Créer `content/projects/mon_projet.mdx` :
 
--Déploiement : Vercel
+```mdx
+---
+title: "Titre en français"
+titleEn: "English title"
+publishedAt: "2026-12-01"
+summary: "Résumé en une ou deux phrases."
+summaryEn: "English summary."
+image: "/images/projects/mon-projet.jpg"
+tech: ["Wazuh", "Proxmox"]
+category: "secops"   # secops | network | systems | dev
+order: 9             # facultatif : position dans la liste
+product: "nextcloud" # facultatif : encart boutique en fin de page
+---
 
-🌟 Études de Cas mises en avant
+## Le défi
+...
+```
 
-Le site présente mes réalisations majeures, argumentées sous l'angle du défi technique et de l'impact métier :
+Pour une version anglaise complète, ajouter `mon_projet.en.mdx` à côté. Sans ce fichier, la page anglaise affiche le titre et le résumé anglais, puis le texte français avec une mention.
 
--SOC Multi-tenant : Surveillance de sécurité et corrélation de logs avec Wazuh.
+Règle pour tout contenu publié : aucun nom de serveur, aucune adresse IP, aucun nom de client ou de collègue.
 
--NOC Centralisé : Observabilité et monitoring de performance via Zabbix.
+## Développement
 
--Restructuration d'Infrastructure : Optimisation de backbone (Multi-WAN Starlink/Fibre) et automatisation avec OPSI.
-
--Health Data : Gestion de bases de données critiques pour la télésanté (contexte ANTIM).
-
-🛠️ Installation et Utilisation en local
-
-Pour explorer ou modifier le projet localement :
-
--Cloner le dépôt :
-
-Bash
-
-git clone https://github.com/bawsobb/monportefolio.git
-
-cd monportefolio
-
--Installer les dépendances :
-
-Bash
-
+```bash
 npm install
-
--Lancer le serveur de développement :
-
-Bash
-
 npm run dev
+```
 
-Accédez ensuite à http://localhost:3000.
-
-📂 Architecture du Projet
-
-src/app/resources/content.js : Le "cerveau" du site, centralisant toutes les données et textes.
-
-src/app/work/ : Répertoire des études de cas détaillées au format MDX.
-
-src/once-ui/ : Dossier contenant les composants atomiques du design system.
-
-🌍 Configuration Remote-Ready
-
-Ce projet a été développé et maintenu depuis une infrastructure autonome (100% solaire, fibre optique avec failover 4G), garantissant une disponibilité totale pour les collaborations internationales.
-
-👤 Contact
-Oumar Bamory Bengaly-Ingénieur Systèmes & Sécurité | Spécialiste SecOps
-
-LinkedIn : oumarbeng7
-
-Portfolio Live : monportefolio-gules.vercel.app
+Variable facultative : `NEXT_PUBLIC_BASE_URL` (domaine utilisé pour le SEO et le sitemap).
