@@ -2,8 +2,8 @@
 title: "Triage des alertes Wazuh par une IA locale"
 titleEn: "Wazuh Alert Triage with a Local AI Model"
 publishedAt: "2026-11-01"
-summary: "De 1 400 à 4 300 alertes graves par jour à 11 à 27 fiches lisibles : un modèle exécuté en local regroupe les alertes, rédige une fiche en français et prépare la revue humaine, sans qu'aucune donnée client ne sorte du réseau."
-summaryEn: "From 1,400–4,300 high-severity alerts a day to 11–27 readable case files: a locally run model groups the alerts, writes a case file and prepares human review, with no client data leaving the network."
+summary: "En moyenne 645 alertes graves par jour, ramenées à 19 fiches lisibles : un modèle exécuté en local regroupe les alertes, rédige une fiche en français et prépare la revue humaine. Bilan sur 22 jours : 100 % des alertes traitées, 421 analyses sur 421 réussies."
+summaryEn: "An average of 645 high-severity alerts a day, turned into 19 readable case files: a locally run model groups the alerts, writes a case file and prepares human review. After 22 days: 100% of alerts processed, 421 out of 421 analyses completed."
 image: "/images/projects/triage-ia.jpg"
 tech: ["Wazuh", "Ollama", "LLM local", "Proxmox", "SOC"]
 category: "secops"
@@ -11,7 +11,7 @@ order: 1
 ---
 
 ## Le problème
-Le SOC Wazuh couvre Sini-Tech et 4 infrastructures clientes. Il remonte chaque jour **entre 1 400 et 4 300 alertes de niveau grave**. À ce volume, personne ne peut les lire une par une : les alertes qui comptent se perdent dans la masse.
+Le SOC Wazuh couvre Sini-Tech et 4 infrastructures clientes. Il reçoit près de **48 500 alertes par jour**, dont en moyenne **645 de niveau grave** (niveau 10 et plus), avec des pics à 1 574. À ce volume, personne ne peut les lire une par une : les alertes qui comptent se perdent dans la masse.
 
 ## La solution
 Toutes les 10 minutes, un script :
@@ -31,21 +31,44 @@ Chaque fiche est rédigée en français et suit toujours la même structure :
 ## Les garde-fous
 Le modèle aide à lire les alertes, il ne décide rien. Le dispositif est construit autour de cette règle :
 
-- **La priorité vient du script, pas de l'IA.** Le modèle ne peut ni la baisser ni la relever.
+- **La priorité vient du niveau Wazuh, pas de l'IA.** Le script la fixe ; le modèle ne peut ni la baisser ni la relever.
 - **Jamais de verdict « faux positif ».** Le modèle présente deux lectures ; c'est l'analyste qui conclut.
 - **Consignes cachées.** Une alerte contient du texte qu'un attaquant peut contrôler : nom de fichier, ligne de commande, URL. Si une consigne adressée au modèle y est détectée, la fiche part d'office en revue humaine.
 - **Panne de l'IA.** Si le modèle ne répond pas, la fiche part quand même en revue, sans analyse. Aucune alerte n'est perdue.
 - **Moindre privilège.** Le compte utilisé n'a que les accès nécessaires et le conteneur tourne sur un réseau fermé.
 - **Confidentialité.** Le modèle tourne en local : aucune donnée client ne quitte l'infrastructure.
 
-## Le résultat
-- **11 à 27 fiches par jour** au lieu de 1 400 à 4 300 alertes graves.
-- En exploitation depuis **novembre 2026**.
-- Chaque fiche arrive avec les éléments pour décider, au lieu d'une liste brute d'événements.
+## Bilan sur 22 jours
+Mesures du 17 novembre au 9 décembre 2026, vérifiées jour par jour contre l'indexeur Wazuh.
+
+| Indicateur | Résultat |
+|---|---|
+| Alertes graves traitées | **14 183 sur 14 183 (100 %)** |
+| Part du volume Wazuh lue par le triage | 1,3 % de 1 067 033 alertes |
+| Fiches produites | **421**, soit environ 19 par jour et 34 alertes par fiche |
+| Analyses réussies | **421 sur 421** (2 échecs par manque de mémoire, corrigés et réanalysés le jour même) |
+| Durée d'une analyse | médiane 2 min 14 s, 95 % sous 3 min 33 s |
+| Délai entre la première alerte et la fiche | **médiane 9 min**, 95 % sous 16 min |
+| Cycles de 10 minutes | 3 092, aucune erreur |
+| Disponibilité | 97,9 % : les arrêts viennent tous de l'hébergement, et le triage a tout rattrapé sans perte |
+| Occupation du modèle | environ 3 % du temps : forte marge de capacité |
+| Tests d'injection | **2 sur 2 détectés** ; aucune manipulation sur les vraies alertes |
+
+Les priorités se répartissent en 402 fiches « moyenne », 18 « haute » et 1 « critique ».
+
+## Ce que le bilan a révélé
+Mesurer a servi à autre chose qu'à remplir un tableau :
+
+- **Le bruit est concentré.** Trois règles de force brute SSH, sur deux serveurs, représentent 77 % des alertes graves. C'est la première cible de réglage, en amont du triage.
+- **Les alertes « hautes » sont surtout des répétitions.** Un agent saturé qui alerte pendant dix jours, et un faux positif nocturne : une analyse antivirus qui détecte des signatures de malware… dans les règles de l'IDS.
+- **Une alerte critique n'a déclenché aucune notification.** La fiche était juste, mais la surveillance du SOC ne réagissait qu'aux demandes de revue humaine, pas au niveau de priorité.
+- **Trois arrêts complets de l'hébergement**, sans que personne ne soit prévenu. Le triage a rattrapé son retard à chaque fois, mais un arrêt silencieux reste un angle mort.
+
+## Ce qui reste à faire avant de parler de production complète
+La chaîne de triage est fiable. Deux conditions ne sont pas encore remplies :
+
+1. **Prévenir quelqu'un** dès qu'une revue humaine est demandée ou qu'une alerte critique arrive.
+2. **Alerter quand le triage s'arrête**, au lieu de le découvrir après coup.
 
 ## Pourquoi un modèle local
-Envoyer les journaux de sécurité des clients vers une API publique n'était pas acceptable. Un modèle exécuté sur l'infrastructure garde ces données chez nous, au prix de quelques limites assumées :
-
-- **Vitesse :** un modèle local, sur un conteneur, est plus lent qu'un service en ligne. Le regroupement en cas réduit le nombre d'appels et garde le volume traitable.
-- **Délai :** les alertes sont traitées par cycles de 10 minutes. Le dispositif sert la revue des alertes, il ne remplace pas les alertes en temps réel.
-- **Lectures bénignes :** elles sont parfois moins solides que les lectures malveillantes. C'est l'une des raisons pour lesquelles chaque fiche se termine par des points à vérifier.
+Envoyer les journaux de sécurité des clients vers une API publique n'était pas acceptable. Un modèle exécuté sur l'infrastructure garde ces données chez nous. Le bilan montre que ce choix tient : une analyse prend un peu plus de deux minutes, le modèle n'est occupé que 3 % du temps, et une fiche est disponible en 9 minutes en médiane. Une limite demeure : les lectures bénignes sont parfois moins solides que les lectures malveillantes, d'où les points à vérifier en fin de fiche.

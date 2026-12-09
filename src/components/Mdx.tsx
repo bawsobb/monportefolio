@@ -1,5 +1,6 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { ReactNode } from "react";
+import remarkGfm from "remark-gfm";
 import { cleanHeading, slugify } from "@/lib/content";
 
 function text(node: ReactNode): string {
@@ -10,6 +11,13 @@ function text(node: ReactNode): string {
 }
 
 const components = {
+  table: ({ children }: { children?: ReactNode }) => (
+    <div className="not-prose my-8 overflow-x-auto rounded-xl border border-line">
+      <table className="w-full border-collapse text-left text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-4 [&_td]:py-2.5 [&_td]:align-top [&_td]:text-fg/85 [&_th]:bg-surface-2 [&_th]:px-4 [&_th]:py-2.5 [&_th]:font-mono [&_th]:text-xs [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-muted [&_strong]:text-cyan [&_td:first-child]:text-muted">
+        {children}
+      </table>
+    </div>
+  ),
   h2: ({ children }: { children?: ReactNode }) => {
     const label = cleanHeading(text(children));
     return <h2 id={slugify(label)}>{label}</h2>;
@@ -32,5 +40,5 @@ const components = {
 };
 
 export function Mdx({ source }: { source: string }) {
-  return <MDXRemote source={source} components={components} />;
+  return <MDXRemote source={source} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />;
 }

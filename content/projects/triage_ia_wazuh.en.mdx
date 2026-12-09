@@ -1,11 +1,11 @@
 ---
 title: "Wazuh Alert Triage with a Local AI Model"
-summary: "From 1,400–4,300 high-severity alerts a day to 11–27 readable case files: a locally run model groups the alerts, writes a case file and prepares human review, with no client data leaving the network."
+summary: "An average of 645 high-severity alerts a day, turned into 19 readable case files: a locally run model groups the alerts, writes a case file and prepares human review. After 22 days: 100% of alerts processed, 421 out of 421 analyses completed."
 tech: ["Wazuh", "Ollama", "Local LLM", "Proxmox", "SOC"]
 ---
 
 ## The problem
-The Wazuh SOC covers Sini-Tech and 4 client infrastructures. Every day it raises **between 1,400 and 4,300 high-severity alerts**. At that volume nobody can read them one by one: the alerts that matter get lost in the noise.
+The Wazuh SOC covers Sini-Tech and 4 client infrastructures. It receives close to **48,500 alerts a day**, including an average of **645 high-severity ones** (level 10 and above), with peaks at 1,574. At that volume nobody can read them one by one: the alerts that matter get lost in the noise.
 
 ## The solution
 Every 10 minutes, a script:
@@ -25,21 +25,44 @@ Each case file is written in French and always follows the same structure:
 ## Guardrails
 The model helps read the alerts; it decides nothing. The whole setup is built around that rule:
 
-- **The script sets the priority, not the AI.** The model can neither lower nor raise it.
+- **Priority comes from the Wazuh level, not the AI.** The script sets it; the model can neither lower nor raise it.
 - **Never a “false positive” verdict.** The model presents two readings; the analyst concludes.
 - **Hidden instructions.** An alert contains text an attacker can control: file names, command lines, URLs. If an instruction aimed at the model is detected there, the case file goes straight to human review.
 - **AI failure.** If the model does not answer, the case file still goes to review, without analysis. No alert is lost.
 - **Least privilege.** The account used has only the access it needs, and the container runs on a closed network.
 - **Confidentiality.** The model runs locally: no client data leaves the infrastructure.
 
-## The result
-- **11 to 27 case files a day** instead of 1,400 to 4,300 high-severity alerts.
-- In production since **November 2026**.
-- Each case file comes with what is needed to decide, instead of a raw list of events.
+## Results after 22 days
+Measured from 17 November to 9 December 2026 and checked day by day against the Wazuh indexer.
+
+| Metric | Result |
+|---|---|
+| High-severity alerts processed | **14,183 out of 14,183 (100%)** |
+| Share of Wazuh volume read by the triage | 1.3% of 1,067,033 alerts |
+| Case files produced | **421**, about 19 a day and 34 alerts per case file |
+| Successful analyses | **421 out of 421** (2 out-of-memory failures, fixed and re-run the same day) |
+| Analysis time | median 2 min 14 s, 95% under 3 min 33 s |
+| Delay from first alert to case file | **median 9 min**, 95% under 16 min |
+| 10-minute cycles | 3,092, no errors |
+| Availability | 97.9%: every outage came from the hosting, and the triage caught up without loss |
+| Model utilisation | about 3% of the time: plenty of headroom |
+| Injection tests | **2 out of 2 detected**; no manipulation found in real alerts |
+
+Priorities break down into 402 “medium”, 18 “high” and 1 “critical” case files.
+
+## What the measurements revealed
+Measuring did more than fill a table:
+
+- **The noise is concentrated.** Three SSH brute-force rules, on two servers, account for 77% of high-severity alerts. That is the first thing to tune, upstream of the triage.
+- **“High” alerts are mostly repeats.** An overloaded agent alerting for ten days, and a nightly false positive: a malware scan matching signatures… inside the IDS rules.
+- **A critical alert triggered no notification.** The case file was correct, but SOC monitoring only reacted to human review requests, not to priority.
+- **Three complete hosting outages**, with nobody notified. The triage caught up each time, but a silent outage remains a blind spot.
+
+## What remains before calling it fully production-ready
+The triage pipeline is reliable. Two conditions are not met yet:
+
+1. **Notify someone** as soon as a human review is requested or a critical alert arrives.
+2. **Alert when the triage stops**, instead of finding out afterwards.
 
 ## Why a local model
-Sending clients' security logs to a public API was not acceptable. A model running on our own infrastructure keeps that data in-house, with a few accepted limits:
-
-- **Speed:** a local model in a container is slower than an online service. Grouping alerts into cases cuts the number of calls and keeps the volume manageable.
-- **Delay:** alerts are processed in 10-minute cycles. The setup supports alert review; it does not replace real-time alerting.
-- **Benign readings:** they are sometimes weaker than the malicious ones. That is one reason every case file ends with points to check.
+Sending clients' security logs to a public API was not acceptable. A model running on our own infrastructure keeps that data in-house. The results show the choice holds: an analysis takes just over two minutes, the model is busy only 3% of the time, and a case file is ready in 9 minutes at the median. One limit remains: benign readings are sometimes weaker than malicious ones, hence the points to check at the end of each case file.
