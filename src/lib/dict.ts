@@ -94,7 +94,7 @@ const fr = {
     facts: { location: "Localisation", languages: "Langues", languagesValue: "Français, anglais", work: "Mode de travail", workValue: "Remote-ready · disponible en télétravail" },
     sections: { intro: "Présentation", experience: "Expérience", education: "Formation & certifications", skills: "Compétences" },
     intro: [
-      "Basé à Bamako (GMT+0), j'administre les systèmes, les réseaux et la sécurité de Sini-Tech / Technisol-Mali et de ses clients.",
+      "Basé à Bamako (GMT+0), j'administre les systèmes, les réseaux et la sécurité de Sini-Tech et de ses clients.",
       "Titulaire d'un Master en ingénierie réseaux, systèmes et télécommunications et certifié Cisco CCNA, je travaille sur la cybersécurité, l'administration réseau et l'infrastructure.",
       "J'exploite un SOC Wazuh mutualisé qui couvre Sini-Tech et 4 infrastructures clientes. Depuis novembre 2026, un modèle d'IA local trie ses alertes et rédige des fiches en français pour la revue humaine.",
       "Je travaille sur Windows et Linux, Proxmox et VMware, Microsoft 365, et je documente ce que je déploie (Markdown, wiki, base de connaissances GLPI).",
@@ -102,9 +102,10 @@ const fr = {
     ],
     experiences: [
       {
-        company: "Sini-Tech / Technisol-Mali",
+        company: "Sini-Tech",
         period: "Août 2025 – aujourd'hui",
         role: "Administrateur systèmes et réseaux",
+        lead: "D'abord détaché chez le client Technisol-Mali, je gère aujourd'hui les projets informatiques de Sini-Tech et de tous ses clients.",
         items: [
           "Triage des alertes Wazuh par un modèle d'IA local (Ollama) : 11 à 27 fiches par jour au lieu de 1 400 à 4 300 alertes graves. En exploitation depuis novembre 2026.",
           "SOC Wazuh et supervision Zabbix pour Sini-Tech et 4 infrastructures clientes.",
@@ -112,11 +113,12 @@ const fr = {
           "GLPI multi-entités mis à jour, durci et personnalisé par API REST (Python).",
           "SD-WAN fibre + Starlink avec basculement automatique ; accès distant par VPN WireGuard.",
           "Application de suivi des réunions et des objectifs, reliée à Nextcloud.",
+          "Plateforme Traccar en exploitation pour le suivi GPS d'une quarantaine de motos-taxis de clients.",
           "Serveurs Proxmox sur HPE ProLiant ; déploiement logiciel automatisé avec OPSI.",
           "Sauvegardes (NAS, Microsoft 365) avec tests de restauration.",
           "Sécurité des postes et du réseau : Bitdefender GravityZone, Suricata, MikroTik.",
           "Administration Microsoft 365 : SharePoint, Entra ID, Exchange Online.",
-          "Politiques de sécurité réseau, audits techniques, procédures de remédiation et documentation (ITIL, ISO 9001, NIST).",
+          "Politiques de sécurité réseau, audits techniques, procédures de remédiation et documentation (ITIL, NIST, ISO 27001).",
         ],
       },
       {
@@ -272,7 +274,7 @@ const en: Dict = {
     facts: { location: "Location", languages: "Languages", languagesValue: "French, English", work: "Work mode", workValue: "Remote-ready · open to remote work" },
     sections: { intro: "About", experience: "Experience", education: "Education & certifications", skills: "Skills" },
     intro: [
-      "Based in Bamako (GMT+0), I run the systems, networks and security of Sini-Tech / Technisol-Mali and its clients.",
+      "Based in Bamako (GMT+0), I run the systems, networks and security of Sini-Tech and its clients.",
       "I hold a Master's degree in network, systems and telecommunications engineering and the Cisco CCNA, and I work on cybersecurity, network administration and infrastructure.",
       "I operate a shared Wazuh SOC covering Sini-Tech and 4 client infrastructures. Since November 2026, a local AI model triages its alerts and writes case files in French for human review.",
       "I work with Windows and Linux, Proxmox and VMware, Microsoft 365, and I document what I deploy (Markdown, wiki, GLPI knowledge base).",
@@ -280,9 +282,10 @@ const en: Dict = {
     ],
     experiences: [
       {
-        company: "Sini-Tech / Technisol-Mali",
+        company: "Sini-Tech",
         period: "August 2025 – present",
         role: "Systems and network administrator",
+        lead: "First seconded to the client Technisol-Mali, I now manage the IT projects of Sini-Tech and all of its clients.",
         items: [
           "Wazuh alert triage by a local AI model (Ollama): 11 to 27 case files a day instead of 1,400 to 4,300 high-severity alerts. In production since November 2026.",
           "Wazuh SOC and Zabbix monitoring for Sini-Tech and 4 client infrastructures.",
@@ -290,11 +293,12 @@ const en: Dict = {
           "Multi-entity GLPI updated, hardened and customized through its REST API (Python).",
           "Fiber + Starlink SD-WAN with automatic failover; remote access over WireGuard VPN.",
           "Meeting and objectives tracking application, connected to Nextcloud.",
+          "Traccar platform in production for GPS tracking of about forty client motorcycle taxis.",
           "Proxmox servers on HPE ProLiant; automated software deployment with OPSI.",
           "Backups (NAS, Microsoft 365) with restore tests.",
           "Endpoint and network security: Bitdefender GravityZone, Suricata, MikroTik.",
           "Microsoft 365 administration: SharePoint, Entra ID, Exchange Online.",
-          "Network security policies, technical audits, remediation procedures and documentation (ITIL, ISO 9001, NIST).",
+          "Network security policies, technical audits, remediation procedures and documentation (ITIL, NIST, ISO 27001).",
         ],
       },
       {

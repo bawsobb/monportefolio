@@ -13,8 +13,12 @@ export function href(lang: Lang, path: string): string {
 
 /** Retire le préfixe de langue d'un chemin public. */
 export function stripLang(pathname: string): string {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice(3);
+  // Le français est réécrit en interne vers /fr/... : selon le rendu, le chemin
+  // reçu peut porter ce préfixe. On retire donc /en comme /fr.
+  for (const l of locales) {
+    if (pathname === `/${l}`) return "/";
+    if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1);
+  }
   return pathname || "/";
 }
 
