@@ -4,7 +4,8 @@ import { Icon } from "@/components/Icon";
 import { Tags } from "@/components/Tags";
 import { getDict } from "@/lib/dict";
 import { alternates, type Lang } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { credly, site } from "@/lib/site";
+import { formatDate } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -129,6 +130,35 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
               </div>
             ))}
           </div>
+          <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
+            <h3 className="text-lg font-semibold">{a.badges.title}</h3>
+            <a href={credly.profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-cyan">
+              {a.badges.profile}
+              <Icon name="arrowUpRight" className="size-4" />
+            </a>
+          </div>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {credly.badges.map((b) => (
+              <li key={b.url}>
+                <a
+                  href={b.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface/70 p-4 transition hover:border-cyan/40"
+                >
+                  <Image src={b.image} alt="" width={72} height={72} className="size-[72px] shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block font-mono text-xs text-cyan">Cisco · {formatDate(b.date, lang)}</span>
+                    <span className="mt-1 block font-medium leading-snug">{b.name}</span>
+                    <span className="mt-1.5 inline-flex items-center gap-1 text-xs text-muted group-hover:text-cyan">
+                      {a.badges.verify}
+                      <Icon name="arrowUpRight" className="size-3.5" />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="skills" className="scroll-mt-24">
