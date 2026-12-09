@@ -1,6 +1,6 @@
 # Portfolio · Oumar Bamory Bengaly
 
-Portfolio d'ingénieur réseaux, systèmes et sécurité, en ligne sur https://bengaly-secops.vercel.app.
+Portfolio d'ingénieur réseaux, systèmes et sécurité, en ligne sur https://www.bengaly.dev.
 
 ## Stack
 
